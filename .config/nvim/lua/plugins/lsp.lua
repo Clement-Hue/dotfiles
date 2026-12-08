@@ -12,6 +12,15 @@ return {
       "neovim/nvim-lspconfig",
     },
     opts = {
+      ensure_installed = {
+        "gopls",
+        "herb_ls",
+        "jsonls",
+        "lua_ls",
+        "roslyn_ls",
+        "ruby_lsp",
+        "ts_ls",
+      },
       automatic_enable = true,
     },
   },
