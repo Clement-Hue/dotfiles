@@ -1,3 +1,4 @@
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 # # --- Install Oh My Bash if not present ---
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
     echo "Oh My Zsh not found. Installing..."
@@ -120,13 +121,17 @@ bindkey -v
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-source /usr/share/nvm/init-nvm.sh
+if [ -f /usr/share/nvm/init-nvm.sh ]; then
+  source /usr/share/nvm/init-nvm.sh
+elif [ -s "$HOME/.nvm/nvm.sh" ]; then
+  source "$HOME/.nvm/nvm.sh"
+fi
 alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 bindkey '^E' autosuggest-accept
 bindkey '^R' history-incremental-search-backward
 
 # opencode
-export PATH=/home/clement/.opencode/bin:$PATH
-eval "$(rbenv init -)"
+export PATH="$HOME/.opencode/bin:$PATH"
+command -v rbenv >/dev/null && eval "$(rbenv init -)"
 
-export OPENAI_API_KEY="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"
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
