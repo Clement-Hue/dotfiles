@@ -4,9 +4,9 @@ return {
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
     },
-    ft = { "markdown", "Avante" },
+    ft = { "markdown", "codecompanion" },
     opts = {
-      file_types = { "markdown", "Avante", "markdown.Avante" },
+      file_types = { "markdown", "codecompanion" },
     },
   },
 }
